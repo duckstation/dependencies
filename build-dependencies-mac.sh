@@ -288,6 +288,7 @@ rm -fr "ffmpeg-$FFMPEG_VERSION"
 tar xf "ffmpeg-$FFMPEG_VERSION.tar.xz"
 cd "ffmpeg-$FFMPEG_VERSION"
 FFMPEG_OPTIONS=(
+  --install-name-dir='@rpath'
   --disable-x86asm --disable-all --disable-autodetect --disable-static --enable-shared
   --enable-avcodec --enable-avformat --enable-avutil --enable-swresample --enable-swscale --enable-audiotoolbox --enable-videotoolbox
   --enable-encoder='ffv1,qtrle,pcm_s16be,pcm_s16le,*_at,*_videotoolbox'
@@ -301,6 +302,7 @@ LDFLAGS="$LDFLAGS_COMMON $LDFLAGS" \
   --enable-cross-compile --arch=x86_64 --cc='clang -arch x86_64' --cxx='clang++ -arch x86_64' \
   "${FFMPEG_OPTIONS[@]}"
 make "-j$NPROCS"
+make install DESTDIR="$PWD/../install-x64"
 cd ..
 mkdir build-arm64
 cd build-arm64
@@ -309,11 +311,13 @@ LDFLAGS="$LDFLAGS_COMMON $LDFLAGS" \
   --enable-cross-compile --arch=arm64 --cc='clang -arch arm64' --cxx='clang++ -arch arm64' \
   "${FFMPEG_OPTIONS[@]}"
 make "-j$NPROCS"
+make install DESTDIR="$PWD/../install-arm64"
 cd ..
-merge_binaries $(realpath build) $(realpath build-arm64)
-cd build
-make install
-cd ../..
+# Install each thin build before merging. Merging in the build tree changes the timestamps of the libraries, which can
+# cause make install to relink the libraries that depend on them, replacing the fat dylib with a thin one.
+merge_binaries "$PWD/install-x64$INSTALLDIR" "$PWD/install-arm64$INSTALLDIR"
+cp -R "$PWD/install-x64$INSTALLDIR/." "$INSTALLDIR/"
+cd ..
 rm -fr "ffmpeg-$FFMPEG_VERSION"
 
 # MoltenVK already builds universal binaries, nothing special to do here.
