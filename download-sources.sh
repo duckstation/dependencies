@@ -68,6 +68,7 @@ add_source "linux,linux-cross,mac" "qtbase-everywhere-src-$QT.tar.xz" "$QTBASE_X
 add_source "windows" "qtbase-everywhere-src-$QT.zip" "$QTBASE_ZIP_HASH" "$QTURL/qtbase-everywhere-src-$QT.zip"
 add_source "linux,linux-cross,mac" "qtimageformats-everywhere-src-$QT.tar.xz" "$QTIMAGEFORMATS_XZ_HASH" "$QTURL/qtimageformats-everywhere-src-$QT.tar.xz"
 add_source "windows" "qtimageformats-everywhere-src-$QT.zip" "$QTIMAGEFORMATS_ZIP_HASH" "$QTURL/qtimageformats-everywhere-src-$QT.zip"
+add_source "linux,linux-cross" "qtsvg-everywhere-src-$QT.tar.xz" "$QTSVG_XZ_HASH" "$QTURL/qtsvg-everywhere-src-$QT.tar.xz"
 add_source "linux,linux-cross,mac" "qttools-everywhere-src-$QT.tar.xz" "$QTTOOLS_XZ_HASH" "$QTURL/qttools-everywhere-src-$QT.tar.xz"
 add_source "windows" "qttools-everywhere-src-$QT.zip" "$QTTOOLS_ZIP_HASH" "$QTURL/qttools-everywhere-src-$QT.zip"
 add_source "linux,linux-cross,mac" "qttranslations-everywhere-src-$QT.tar.xz" "$QTTRANSLATIONS_XZ_HASH" "$QTURL/qttranslations-everywhere-src-$QT.tar.xz"

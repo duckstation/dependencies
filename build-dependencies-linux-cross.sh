@@ -219,6 +219,21 @@ ninja install
 cd ../../
 rm -fr "qtbase-everywhere-src-$QT"
 
+# Only the library is needed, for Qt Wayland's Adwaita (GNOME) window decorations. The plugins are patched out
+# because they conflict with DuckStation's own SVG icon engine/image handler.
+echo "Building Qt SVG..."
+rm -fr "qtsvg-everywhere-src-$QT"
+tar xf "qtsvg-everywhere-src-$QT.tar.xz"
+cd "qtsvg-everywhere-src-$QT"
+patch -p1 < "$SCRIPTDIR/patches/qtsvg-library-only.patch"
+mkdir build
+cd build
+"$INSTALLDIR/bin/qt-configure-module" .. -- "${CMAKE_COMMON_QT[@]}"
+cmake --build . --parallel
+ninja install
+cd ../../
+rm -fr "qtsvg-everywhere-src-$QT"
+
 echo "Building Qt Image Formats..."
 rm -fr "qtimageformats-everywhere-src-$QT"
 tar xf "qtimageformats-everywhere-src-$QT.tar.xz"

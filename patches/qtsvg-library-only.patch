@@ -1,0 +1,12 @@
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -4,9 +4,5 @@
+ if(QT_FEATURE_xmlstreamreader)
+     if(TARGET Qt::Gui)
+         add_subdirectory(svg)
+-        add_subdirectory(plugins)
+-    endif()
+-    if(TARGET Qt::Widgets)
+-        add_subdirectory(svgwidgets)
+     endif()
+ endif()
